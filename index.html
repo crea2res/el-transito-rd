@@ -1,58 +1,151 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>EL TRÁNSITO RD · Omar Amador García</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--navy:#0A1F3D;--deep:#06142A;--amber:#F5B82E;--red:#CE1126;--ink:#EEF2F8;--mute:#B4C0D4;--card:rgba(6,20,42,.72);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-snap-type:y proximity;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-body{margin:0;background:var(--deep);color:var(--ink);font:400 17px/1.55 "Source Sans 3",system-ui,sans-serif}
-h1,h2{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.12}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 24px;background:rgba(6,20,42,.82);backdrop-filter:blur(10px);border-bottom:3px solid var(--amber)}
-header.top b{font-family:Fraunces,serif;font-size:18px} header.top span{color:var(--mute);font-size:14px}
-.slide{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;scroll-snap-align:start;padding:56px 24px}
-.bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(38px) saturate(1.1);transform:scale(1.1)}
-.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,31,61,.82),rgba(6,20,42,.9))}
-.wrap{position:relative;max-width:1180px;margin:auto;width:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
-figure{margin:0;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid rgba(245,184,46,.35)}
-figure img{display:block;width:100%;max-height:52vh;object-fit:cover}
-figcaption{padding:18px 22px 22px} figcaption h2{font-size:26px;margin:8px 0} figcaption p{margin:0;color:var(--mute)}
+:root{color-scheme:dark;--navy:#0A1F3D;--deep:#06142A;--amber:#F5B82E;--red:#CE1126;--ink:#EEF2F8;--mute:#B4C0D4;--card:rgba(6,20,42,.78);--T:900ms;--E:cubic-bezier(.2,.8,.2,1);--hh:58px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font:400 17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.12}
+button{font:inherit}
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#bgmove{position:absolute;inset:-10%;will-change:transform,filter}
+#bg .ly{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s var(--E);filter:saturate(1.15) brightness(.72)}
+#bg .ly.on{opacity:.62}
+#bg .veil{position:absolute;inset:0;background:radial-gradient(ellipse at 35% 25%,rgba(10,31,61,.25),rgba(6,20,42,.93) 78%)}
+#bg .mark{position:absolute;left:3vw;bottom:2vh;font:700 clamp(48px,10vw,150px)/1 Fraunces,serif;color:rgba(255,255,255,.045);letter-spacing:-.02em;white-space:nowrap}
+header.top{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:30;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:0 24px;background:rgba(6,20,42,.82);backdrop-filter:blur(10px);border-bottom:3px solid var(--amber)}
+header.top b{font-family:Fraunces,serif;font-size:18px;white-space:nowrap}header.top span{color:var(--mute);font-size:14px;text-align:right}
+.layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 270px;padding-top:var(--hh)}
+main{min-width:0}
+.cover{min-height:calc(100vh - var(--hh));display:flex;align-items:center;padding:56px 32px}
+.cin{max-width:900px;margin:auto}.cover h1{font-size:clamp(38px,7vw,76px)}.cover .bar{display:flex;height:6px;width:140px;margin:18px 0}.bar i{flex:1}
+.cover h3{font:600 22px Fraunces,serif;margin:0}.cover .role{color:var(--amber);margin:2px 0 22px}.cover p{max-width:760px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{border:1px solid var(--amber);border-radius:20px;padding:4px 14px;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:var(--deep);font-weight:600;padding:10px 20px;border-radius:8px;cursor:pointer;border:0;transition:transform .3s var(--E),background .3s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,.card:focus-visible,.slot:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--amber)}
+.btn.sm{padding:7px 14px;font-size:14px}
+.btn.glow{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(245,184,46,.25)}}
+.cover .cin>*{opacity:0;transform:translateY(30px);animation:rise var(--T) var(--E) forwards}
+.cover .cin>*:nth-child(2){animation-delay:.1s}.cover .cin>*:nth-child(3){animation-delay:.2s}.cover .cin>*:nth-child(4){animation-delay:.3s}.cover .cin>*:nth-child(5){animation-delay:.4s}.cover .cin>*:nth-child(6){animation-delay:.5s}.cover .cin>*:nth-child(n+7){animation-delay:.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+.scene{min-height:calc(100vh - var(--hh));display:flex;align-items:center;justify-content:center;padding:70px 32px;perspective:1400px}
+.card{position:relative;width:min(780px,100%);opacity:0;transform:translateY(80px) rotateX(20deg) scale(.92);transition:opacity var(--T) var(--E),transform var(--T) var(--E);cursor:pointer;outline:none}
+.card.in{opacity:1;transform:none}
+.tilt{position:relative;background:var(--card);border:1px solid rgba(245,184,46,.35);border-radius:14px;overflow:hidden;transform-style:preserve-3d;transition:transform .45s var(--E),box-shadow .45s var(--E);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.card.live .tilt{transition:transform .12s linear,box-shadow .45s}
+.card.still .tilt{transform:translateZ(0) scale(1.045)!important;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 2px var(--amber);transition:transform .6s var(--E),box-shadow .6s}
+.media{position:relative;overflow:hidden}
+.media img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1.2s var(--E)}
+.card:hover .media img{transform:scale(1.06)}
+.glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none;mix-blend-mode:overlay}
+.card:hover .glare{opacity:1}
+.num{position:absolute;top:14px;left:14px;background:rgba(6,20,42,.85);border:1px solid var(--amber);color:var(--amber);font:700 15px Fraunces,serif;padding:4px 10px;border-radius:6px}
+.seen{position:absolute;top:14px;right:14px;background:var(--amber);color:var(--deep);font-weight:600;font-size:13px;padding:4px 10px;border-radius:6px;opacity:0;transform:scale(.6);transition:all .5s var(--E)}
+.card.done .seen{opacity:1;transform:none}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.play i{width:74px;height:74px;border-radius:50%;background:rgba(245,184,46,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .5s var(--E)}
+.play i:after{content:"";border-left:22px solid var(--deep);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.play em{font-style:normal;background:rgba(6,20,42,.85);padding:4px 12px;border-radius:20px;font-size:14px;opacity:0;transform:translateY(8px);transition:all .5s var(--E)}
+.card.still .play i{transform:scale(1.15);animation:pulse 1.4s ease-in-out infinite}
+.card.still .play em{opacity:1;transform:none}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(245,184,46,.2)}}
+figcaption{padding:18px 22px 22px;transform:translateZ(30px)}figcaption h2{font-size:26px;margin:8px 0}figcaption p{margin:0;color:var(--mute)}
 .tag{display:inline-block;background:var(--amber);color:var(--deep);font-weight:600;font-size:13px;padding:2px 10px;border-radius:4px}
-.vid{aspect-ratio:16/9;background:var(--card);border:1px dashed var(--amber);border-radius:10px;display:grid;place-items:center;overflow:hidden}
-.vid video{width:100%;height:100%;background:#000} .ph{text-align:center;padding:16px} .ph p{margin:0 0 12px;color:var(--mute)}
-.btn{display:inline-block;background:var(--amber);color:var(--deep);font-weight:600;padding:9px 18px;border-radius:6px;cursor:pointer} .btn:focus-within{outline:3px solid #fff}
-.cover{background:radial-gradient(circle at 20% 10%,#14396b,var(--deep) 70%);min-height:calc(100vh - 56px);display:flex;align-items:center;padding:56px 24px;scroll-snap-align:start}
-.cin{max-width:1000px;margin:auto} .cover h1{font-size:clamp(38px,7vw,76px)} .cover .bar{display:flex;height:6px;width:140px;margin:18px 0} .bar i{flex:1}
-.cover h3{font:600 22px Fraunces,serif;margin:0} .cover .role{color:var(--amber);margin:2px 0 22px} .cover p{max-width:760px;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px} .chips span{border:1px solid var(--amber);border-radius:20px;padding:4px 14px;font-size:14px}
-footer{padding:36px 24px;text-align:center;background:var(--navy);border-top:3px solid var(--amber);color:var(--mute)}
-@media(max-width:860px){.wrap{grid-template-columns:1fr}.slide{padding:32px 16px}}
+#rail{position:sticky;align-self:start;top:var(--hh);height:calc(100vh - var(--hh));padding:18px 14px;border-left:1px solid rgba(245,184,46,.25);background:rgba(6,20,42,.6);backdrop-filter:blur(8px);overflow-y:auto;z-index:2}
+.rail-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.rail-head h3{font-size:17px}.rail-head small{color:var(--amber);font-weight:600}
+.slot{display:flex;gap:10px;align-items:center;padding:6px;border:1px dashed rgba(180,192,212,.28);border-radius:8px;margin-bottom:8px;min-height:58px;background:transparent;color:inherit;width:100%;text-align:left;transition:border-color .5s,background .5s}
+.slot .th{width:88px;aspect-ratio:16/10;border-radius:5px;background:rgba(255,255,255,.04) center/cover no-repeat;flex:none;display:grid;place-items:center;color:var(--mute);font:700 14px Fraunces,serif}
+.slot .tx{font-size:12.5px;line-height:1.25;color:var(--mute)}
+.slot.filled{border-style:solid;border-color:rgba(245,184,46,.6);background:rgba(245,184,46,.07);cursor:pointer}
+.slot.filled .th{color:transparent}.slot.filled .tx{color:var(--ink)}
+.slot.land{animation:land .7s var(--E)}
+@keyframes land{0%{transform:scale(.9)}50%{transform:scale(1.06)}100%{transform:none}}
+.slot.wave{animation:land .7s var(--E) both}
+#resumen{margin-top:6px;width:100%;justify-content:center}
+#player{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(4,12,26,.8);backdrop-filter:blur(10px);opacity:0;transition:opacity .5s var(--E)}
+#player.open{display:flex}#player.vis{opacity:1}
+.pbox{width:min(1000px,92vw);background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--amber);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.screen{position:relative;aspect-ratio:16/9;background:#000}
+.screen>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen video,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.screen .msg{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(6,20,42,.9);border:1px solid var(--amber);border-radius:10px;padding:12px 18px;text-align:center;width:min(520px,90%)}
+.screen .msg p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.screen .msg .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.screen .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);background:rgba(0,0,0,.35)}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--deep)}
+.pbar h3{font-size:18px}.pbar small{color:var(--amber);display:block;font:600 13px "Source Sans 3",sans-serif}
+.pbar .row{display:flex;gap:8px;flex:none}
+.fly{position:fixed;z-index:60;object-fit:cover;pointer-events:none;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6);transform-origin:0 0}
+#final{min-height:100vh;padding:90px 32px 120px;max-width:900px;margin:auto}
+#final h2{font-size:clamp(30px,5vw,46px)}#final>p{color:var(--mute)}
+.frow{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center;padding:12px;margin-top:14px;background:var(--card);border:1px solid rgba(245,184,46,.3);border-radius:12px;opacity:0;transform:translateX(80px) rotateY(-18deg);transition:opacity var(--T) var(--E),transform var(--T) var(--E);cursor:pointer}
+#final.in .frow{opacity:1;transform:none}
+.frow img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block}
+.frow h3{font-size:19px;margin:6px 0 4px}.frow p{margin:0;color:var(--mute);font-size:15px}
+.frow b{color:var(--amber);font:700 14px Fraunces,serif;margin-right:8px}
+.frow.pending{filter:grayscale(.8) brightness(.7)}
+footer{position:relative;z-index:1;padding:36px 24px;text-align:center;background:var(--navy);border-top:3px solid var(--amber);color:var(--mute)}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ #rail{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;display:flex;gap:6px;overflow-x:auto;padding:8px;border-left:0;border-top:2px solid var(--amber);z-index:20}
+ .rail-head,#resumen{display:none}
+ .slot{flex-direction:column;width:auto;min-width:72px;margin:0;padding:4px}.slot .tx{display:none}.slot .th{width:64px}
+ main{padding-bottom:110px}.scene{padding:40px 16px}.cover{padding:40px 18px}
+ header.top span{font-size:11px;line-height:1.2}header.top{padding:0 14px}.frow{grid-template-columns:110px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.card,.frow,.cover .cin>*{opacity:1!important;transform:none!important}}
 </style></head><body>
+<div id="bg" aria-hidden="true"><div id="bgmove"><div class="ly"></div><div class="ly"></div></div><div class="veil"></div><div class="mark">EL TRÁNSITO RD</div></div>
 <header class="top"><b>EL TRÁNSITO RD</b><span>Presenta: Omar Amador García · Ingeniero de Sistemas</span></header>
-<section class="cover"><div class="cin"><h1>EL TRÁNSITO RD</h1><div class="bar"><i style="background:#002D62"></i><i style="background:#fff"></i><i style="background:var(--red)"></i></div>
+<div class="layout"><main>
+<section class="cover"><div class="cin"><div class="cin"><h1>EL TRÁNSITO RD</h1><div class="bar"><i style="background:#002D62"></i><i style="background:#fff"></i><i style="background:var(--red)"></i></div>
 <h3>Omar Amador García</h3><div class="role">Ingeniero de Sistemas · Fundador y director</div>
 <p>Un aporte técnico y ciudadano para fortalecer la educación vial dominicana y demostrar que mejorar la seguridad del tránsito no exige inversiones excesivas, sino organización, evidencia y soluciones adaptadas a nuestra realidad.</p>
 <p>La comparación se hace con países de desarrollo y recursos similares a los de República Dominicana: El Salvador, Panamá, Costa Rica, Colombia, Perú, Guatemala, Honduras, Nicaragua, Jamaica, Paraguay y Uruguay.</p>
-<div class="chips"><span>Bajo costo, alto impacto</span><span>Evidencia sobre propaganda</span><span>Soluciones progresivas</span><span>Ley 63-17</span></div></div></section>
-<section class="slide" id="v1"><div class="bg" style="background-image:url(assets/1.jpg)"></div><div class="veil"></div>
-<div class="wrap"><figure><img src="assets/1.jpg" alt="Centro de monitoreo y análisis de tránsito"><figcaption><span class="tag">Nivel 3 · Estructural</span><h2>Centro de monitoreo y análisis de tránsito</h2><p>Referencia conceptual de un centro de control con cámaras, mapas y tableros de datos. Corresponde al Nivel 3: se adopta de forma progresiva, empezando por mapas de puntos críticos.</p></figcaption></figure>
-<div class="vid" data-n="1"><div class="ph"><p>Video de educación vial 1</p><label class="btn">Vista previa local<input type="file" accept="video/*" hidden></label></div></div></div></section><section class="slide" id="v2"><div class="bg" style="background-image:url(assets/2.jpg)"></div><div class="veil"></div>
-<div class="wrap"><figure><img src="assets/2.jpg" alt="Señalización y demarcación vial"><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Señalización y demarcación vial</h2><p>Pintado de cruces peatonales y zonas de seguridad en Lima, Perú. Es una medida de bajo costo, ejecutable con personal municipal.</p></figcaption></figure>
-<div class="vid" data-n="2"><div class="ph"><p>Video de educación vial 2</p><label class="btn">Vista previa local<input type="file" accept="video/*" hidden></label></div></div></div></section><section class="slide" id="v3"><div class="bg" style="background-image:url(assets/3.jpg)"></div><div class="veil"></div>
-<div class="wrap"><figure><img src="assets/3.jpg" alt="Fiscalización y orden en intersecciones"><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Fiscalización y orden en intersecciones</h2><p>Agente de la DIGESETT ordenando el paso de motocicletas y vehículos junto a un cruce peatonal en República Dominicana.</p></figcaption></figure>
-<div class="vid" data-n="3"><div class="ph"><p>Video de educación vial 3</p><label class="btn">Vista previa local<input type="file" accept="video/*" hidden></label></div></div></div></section><section class="slide" id="v4"><div class="bg" style="background-image:url(assets/4.jpg)"></div><div class="veil"></div>
-<div class="wrap"><figure><img src="assets/4.jpg" alt="Intersección organizada y segura"><figcaption><span class="tag">Nivel 2 · Inversión intermedia</span><h2>Intersección organizada y segura</h2><p>Bogotá, Colombia: cruce peatonal, carril diferenciado, zona de espera y control electrónico en una misma intersección.</p></figcaption></figure>
-<div class="vid" data-n="4"><div class="ph"><p>Video de educación vial 4</p><label class="btn">Vista previa local<input type="file" accept="video/*" hidden></label></div></div></div></section><section class="slide" id="v5"><div class="bg" style="background-image:url(assets/5.jpg)"></div><div class="veil"></div>
-<div class="wrap"><figure><img src="assets/5.jpg" alt="Transporte público y paradas ordenadas"><figcaption><span class="tag">Nivel 2 · Inversión intermedia</span><h2>Transporte público y paradas ordenadas</h2><p>Autobús con parada organizada y usuarios abordando de forma ordenada. Base para rutas, paradas y gestión del transporte colectivo.</p></figcaption></figure>
-<div class="vid" data-n="5"><div class="ph"><p>Video de educación vial 5</p><label class="btn">Vista previa local<input type="file" accept="video/*" hidden></label></div></div></div></section><section class="slide" id="v6"><div class="bg" style="background-image:url(assets/6.jpg)"></div><div class="veil"></div>
-<div class="wrap"><figure><img src="assets/6.jpg" alt="Protección del peatón escolar"><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Protección del peatón escolar</h2><p>Agente de tránsito asistiendo el cruce de estudiantes frente a un camión. Educación vial y acompañamiento en zonas escolares.</p></figcaption></figure>
-<div class="vid" data-n="6"><div class="ph"><p>Video de educación vial 6</p><label class="btn">Vista previa local<input type="file" accept="video/*" hidden></label></div></div></div></section><section class="slide" id="v7"><div class="bg" style="background-image:url(assets/7.jpg)"></div><div class="veil"></div>
-<div class="wrap"><figure><img src="assets/7.jpg" alt="Calle rediseñada para el peatón"><figcaption><span class="tag">Nivel 2 · Inversión intermedia</span><h2>Calle rediseñada para el peatón</h2><p>Lima, Perú: cruce elevado en cebra, bolardos, zonas de resguardo y semáforo, con presencia de personal de apoyo.</p></figcaption></figure>
-<div class="vid" data-n="7"><div class="ph"><p>Video de educación vial 7</p><label class="btn">Vista previa local<input type="file" accept="video/*" hidden></label></div></div></div></section><section class="slide" id="v8"><div class="bg" style="background-image:url(assets/8.jpg)"></div><div class="veil"></div>
-<div class="wrap"><figure><img src="assets/8.jpg" alt="Organización de motociclistas"><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Organización de motociclistas</h2><p>Estacionamiento demarcado y chalecos identificativos en un grupo de motoconchistas. Regulación y formalización del sector.</p></figcaption></figure>
-<div class="vid" data-n="8"><div class="ph"><p>Video de educación vial 8</p><label class="btn">Vista previa local<input type="file" accept="video/*" hidden></label></div></div></div></section><section class="slide" id="v9"><div class="bg" style="background-image:url(assets/9.jpg)"></div><div class="veil"></div>
-<div class="wrap"><figure><img src="assets/9.jpg" alt="Prevención del consumo de alcohol al volante"><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Prevención del consumo de alcohol al volante</h2><p>Operativo nocturno de la DIGESETT con prueba de aliento. Fiscalización preventiva con equipos de bajo costo.</p></figcaption></figure>
-<div class="vid" data-n="9"><div class="ph"><p>Video de educación vial 9</p><label class="btn">Vista previa local<input type="file" accept="video/*" hidden></label></div></div></div></section><section class="slide" id="v10"><div class="bg" style="background-image:url(assets/10.jpg)"></div><div class="veil"></div>
-<div class="wrap"><figure><img src="assets/10.jpg" alt="Campañas de educación vial en la vía"><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Campañas de educación vial en la vía</h2><p>Campaña ciudadana en Colombia sobre el uso del cinturón de seguridad, realizada directamente en la intersección.</p></figcaption></figure>
-<div class="vid" data-n="10"><div class="ph"><p>Video de educación vial 10</p><label class="btn">Vista previa local<input type="file" accept="video/*" hidden></label></div></div></div></section><section class="slide" id="v11"><div class="bg" style="background-image:url(assets/11.jpg)"></div><div class="veil"></div>
-<div class="wrap"><figure><img src="assets/11.jpg" alt="Patrullaje y presencia en el barrio"><figcaption><span class="tag">Contexto dominicano</span><h2>Patrullaje y presencia en el barrio</h2><p>Patrullaje motorizado en una calle de alta densidad, con motocicletas de uso familiar y sin casco en circulación. Evidencia el desafío cultural.</p></figcaption></figure>
-<div class="vid" data-n="11"><div class="ph"><p>Video de educación vial 11</p><label class="btn">Vista previa local<input type="file" accept="video/*" hidden></label></div></div></div></section>
+<div class="cta"><button class="btn" id="startAuto" type="button">&#9654; Iniciar presentación</button><button class="btn ghost" id="startManual" type="button">Recorrer a mi ritmo</button></div>
+<div class="chips"><span>Bajo costo, alto impacto</span><span>Evidencia sobre propaganda</span><span>Soluciones progresivas</span><span>Ley 63-17</span></div></div></div></section>
+<section class="scene" id="v1" data-n="1"><div class="card" tabindex="0" role="button" aria-label="Ver el video 1: Centro de monitoreo y análisis de tránsito" data-n="1"><div class="tilt"><div class="media"><img src="assets/11.jpg" alt="Centro de monitoreo y análisis de tránsito"><div class="glare"></div><span class="num">01</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 1</em></div></div><figcaption><span class="tag">Nivel 3 · Estructural</span><h2>Centro de monitoreo y análisis de tránsito</h2><p>Referencia conceptual de un centro de control con cámaras, mapas y tableros de datos. Corresponde al Nivel 3: se adopta de forma progresiva, empezando por mapas de puntos críticos.</p></figcaption></div></div></section>
+<section class="scene" id="v2" data-n="2"><div class="card" tabindex="0" role="button" aria-label="Ver el video 2: Señalización y demarcación vial" data-n="2"><div class="tilt"><div class="media"><img src="assets/10.jpg" alt="Señalización y demarcación vial"><div class="glare"></div><span class="num">02</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 2</em></div></div><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Señalización y demarcación vial</h2><p>Pintado de cruces peatonales y zonas de seguridad en Lima, Perú. Es una medida de bajo costo, ejecutable con personal municipal.</p></figcaption></div></div></section>
+<section class="scene" id="v3" data-n="3"><div class="card" tabindex="0" role="button" aria-label="Ver el video 3: Fiscalización y orden en intersecciones" data-n="3"><div class="tilt"><div class="media"><img src="assets/9.jpg" alt="Fiscalización y orden en intersecciones"><div class="glare"></div><span class="num">03</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 3</em></div></div><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Fiscalización y orden en intersecciones</h2><p>Agente de la DIGESETT ordenando el paso de motocicletas y vehículos junto a un cruce peatonal en República Dominicana.</p></figcaption></div></div></section>
+<section class="scene" id="v4" data-n="4"><div class="card" tabindex="0" role="button" aria-label="Ver el video 4: Intersección organizada y segura" data-n="4"><div class="tilt"><div class="media"><img src="assets/8.jpg" alt="Intersección organizada y segura"><div class="glare"></div><span class="num">04</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 4</em></div></div><figcaption><span class="tag">Nivel 2 · Inversión intermedia</span><h2>Intersección organizada y segura</h2><p>Bogotá, Colombia: cruce peatonal, carril diferenciado, zona de espera y control electrónico en una misma intersección.</p></figcaption></div></div></section>
+<section class="scene" id="v5" data-n="5"><div class="card" tabindex="0" role="button" aria-label="Ver el video 5: Transporte público y paradas ordenadas" data-n="5"><div class="tilt"><div class="media"><img src="assets/7.jpg" alt="Transporte público y paradas ordenadas"><div class="glare"></div><span class="num">05</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 5</em></div></div><figcaption><span class="tag">Nivel 2 · Inversión intermedia</span><h2>Transporte público y paradas ordenadas</h2><p>Autobús con parada organizada y usuarios abordando de forma ordenada. Base para rutas, paradas y gestión del transporte colectivo.</p></figcaption></div></div></section>
+<section class="scene" id="v6" data-n="6"><div class="card" tabindex="0" role="button" aria-label="Ver el video 6: Protección del peatón escolar" data-n="6"><div class="tilt"><div class="media"><img src="assets/6.jpg" alt="Protección del peatón escolar"><div class="glare"></div><span class="num">06</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 6</em></div></div><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Protección del peatón escolar</h2><p>Agente de tránsito asistiendo el cruce de estudiantes frente a un camión. Educación vial y acompañamiento en zonas escolares.</p></figcaption></div></div></section>
+<section class="scene" id="v7" data-n="7"><div class="card" tabindex="0" role="button" aria-label="Ver el video 7: Calle rediseñada para el peatón" data-n="7"><div class="tilt"><div class="media"><img src="assets/5.jpg" alt="Calle rediseñada para el peatón"><div class="glare"></div><span class="num">07</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 7</em></div></div><figcaption><span class="tag">Nivel 2 · Inversión intermedia</span><h2>Calle rediseñada para el peatón</h2><p>Lima, Perú: cruce elevado en cebra, bolardos, zonas de resguardo y semáforo, con presencia de personal de apoyo.</p></figcaption></div></div></section>
+<section class="scene" id="v8" data-n="8"><div class="card" tabindex="0" role="button" aria-label="Ver el video 8: Organización de motociclistas" data-n="8"><div class="tilt"><div class="media"><img src="assets/4.jpg" alt="Organización de motociclistas"><div class="glare"></div><span class="num">08</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 8</em></div></div><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Organización de motociclistas</h2><p>Estacionamiento demarcado y chalecos identificativos en un grupo de motoconchistas. Regulación y formalización del sector.</p></figcaption></div></div></section>
+<section class="scene" id="v9" data-n="9"><div class="card" tabindex="0" role="button" aria-label="Ver el video 9: Prevención del consumo de alcohol al volante" data-n="9"><div class="tilt"><div class="media"><img src="assets/3.jpg" alt="Prevención del consumo de alcohol al volante"><div class="glare"></div><span class="num">09</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 9</em></div></div><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Prevención del consumo de alcohol al volante</h2><p>Operativo nocturno de la DIGESETT con prueba de aliento. Fiscalización preventiva con equipos de bajo costo.</p></figcaption></div></div></section>
+<section class="scene" id="v10" data-n="10"><div class="card" tabindex="0" role="button" aria-label="Ver el video 10: Campañas de educación vial en la vía" data-n="10"><div class="tilt"><div class="media"><img src="assets/2.jpg" alt="Campañas de educación vial en la vía"><div class="glare"></div><span class="num">10</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 10</em></div></div><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Campañas de educación vial en la vía</h2><p>Campaña ciudadana en Colombia sobre el uso del cinturón de seguridad, realizada directamente en la intersección.</p></figcaption></div></div></section>
+<section class="scene" id="v11" data-n="11"><div class="card" tabindex="0" role="button" aria-label="Ver el video 11: Patrullaje y presencia en el barrio" data-n="11"><div class="tilt"><div class="media"><img src="assets/1.jpg" alt="Patrullaje y presencia en el barrio"><div class="glare"></div><span class="num">11</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 11</em></div></div><figcaption><span class="tag">Contexto dominicano</span><h2>Patrullaje y presencia en el barrio</h2><p>Patrullaje motorizado en una calle de alta densidad, con motocicletas de uso familiar y sin casco en circulación. Evidencia el desafío cultural.</p></figcaption></div></div></section>
+<section id="final"><h2>Presentación completa</h2><p>El recorrido de EL TRÁNSITO RD, en orden, de la escena 1 a la 11.</p>
+<div class="frow pending" data-n="1" style="transition-delay:0.00s"><img src="assets/11.jpg" alt="" loading="lazy"><div><span class="tag">Nivel 3 · Estructural</span><h3><b>01</b>Centro de monitoreo y análisis de tránsito</h3><p>Referencia conceptual de un centro de control con cámaras, mapas y tableros de datos. Corresponde al Nivel 3: se adopta de forma progresiva, empezando por mapas de puntos críticos.</p></div></div>
+<div class="frow pending" data-n="2" style="transition-delay:0.12s"><img src="assets/10.jpg" alt="" loading="lazy"><div><span class="tag">Nivel 1 · Baja inversión</span><h3><b>02</b>Señalización y demarcación vial</h3><p>Pintado de cruces peatonales y zonas de seguridad en Lima, Perú. Es una medida de bajo costo, ejecutable con personal municipal.</p></div></div>
+<div class="frow pending" data-n="3" style="transition-delay:0.24s"><img src="assets/9.jpg" alt="" loading="lazy"><div><span class="tag">Nivel 1 · Baja inversión</span><h3><b>03</b>Fiscalización y orden en intersecciones</h3><p>Agente de la DIGESETT ordenando el paso de motocicletas y vehículos junto a un cruce peatonal en República Dominicana.</p></div></div>
+<div class="frow pending" data-n="4" style="transition-delay:0.36s"><img src="assets/8.jpg" alt="" loading="lazy"><div><span class="tag">Nivel 2 · Inversión intermedia</span><h3><b>04</b>Intersección organizada y segura</h3><p>Bogotá, Colombia: cruce peatonal, carril diferenciado, zona de espera y control electrónico en una misma intersección.</p></div></div>
+<div class="frow pending" data-n="5" style="transition-delay:0.48s"><img src="assets/7.jpg" alt="" loading="lazy"><div><span class="tag">Nivel 2 · Inversión intermedia</span><h3><b>05</b>Transporte público y paradas ordenadas</h3><p>Autobús con parada organizada y usuarios abordando de forma ordenada. Base para rutas, paradas y gestión del transporte colectivo.</p></div></div>
+<div class="frow pending" data-n="6" style="transition-delay:0.60s"><img src="assets/6.jpg" alt="" loading="lazy"><div><span class="tag">Nivel 1 · Baja inversión</span><h3><b>06</b>Protección del peatón escolar</h3><p>Agente de tránsito asistiendo el cruce de estudiantes frente a un camión. Educación vial y acompañamiento en zonas escolares.</p></div></div>
+<div class="frow pending" data-n="7" style="transition-delay:0.72s"><img src="assets/5.jpg" alt="" loading="lazy"><div><span class="tag">Nivel 2 · Inversión intermedia</span><h3><b>07</b>Calle rediseñada para el peatón</h3><p>Lima, Perú: cruce elevado en cebra, bolardos, zonas de resguardo y semáforo, con presencia de personal de apoyo.</p></div></div>
+<div class="frow pending" data-n="8" style="transition-delay:0.84s"><img src="assets/4.jpg" alt="" loading="lazy"><div><span class="tag">Nivel 1 · Baja inversión</span><h3><b>08</b>Organización de motociclistas</h3><p>Estacionamiento demarcado y chalecos identificativos en un grupo de motoconchistas. Regulación y formalización del sector.</p></div></div>
+<div class="frow pending" data-n="9" style="transition-delay:0.96s"><img src="assets/3.jpg" alt="" loading="lazy"><div><span class="tag">Nivel 1 · Baja inversión</span><h3><b>09</b>Prevención del consumo de alcohol al volante</h3><p>Operativo nocturno de la DIGESETT con prueba de aliento. Fiscalización preventiva con equipos de bajo costo.</p></div></div>
+<div class="frow pending" data-n="10" style="transition-delay:1.08s"><img src="assets/2.jpg" alt="" loading="lazy"><div><span class="tag">Nivel 1 · Baja inversión</span><h3><b>10</b>Campañas de educación vial en la vía</h3><p>Campaña ciudadana en Colombia sobre el uso del cinturón de seguridad, realizada directamente en la intersección.</p></div></div>
+<div class="frow pending" data-n="11" style="transition-delay:1.20s"><img src="assets/1.jpg" alt="" loading="lazy"><div><span class="tag">Contexto dominicano</span><h3><b>11</b>Patrullaje y presencia en el barrio</h3><p>Patrullaje motorizado en una calle de alta densidad, con motocicletas de uso familiar y sin casco en circulación. Evidencia el desafío cultural.</p></div></div>
+<p style="margin-top:28px"><button class="btn ghost" id="restart" type="button">&#8634; Volver a empezar</button></p></section>
+</main>
+<aside id="rail" aria-label="Recorrido de videos"><div class="rail-head"><h3>Recorrido</h3><small id="count">0 de 11</small></div>
+<button class="slot" type="button" data-n="1" disabled><span class="th">01</span><span class="tx">Centro de monitoreo y análisis de tránsito</span></button>
+<button class="slot" type="button" data-n="2" disabled><span class="th">02</span><span class="tx">Señalización y demarcación vial</span></button>
+<button class="slot" type="button" data-n="3" disabled><span class="th">03</span><span class="tx">Fiscalización y orden en intersecciones</span></button>
+<button class="slot" type="button" data-n="4" disabled><span class="th">04</span><span class="tx">Intersección organizada y segura</span></button>
+<button class="slot" type="button" data-n="5" disabled><span class="th">05</span><span class="tx">Transporte público y paradas ordenadas</span></button>
+<button class="slot" type="button" data-n="6" disabled><span class="th">06</span><span class="tx">Protección del peatón escolar</span></button>
+<button class="slot" type="button" data-n="7" disabled><span class="th">07</span><span class="tx">Calle rediseñada para el peatón</span></button>
+<button class="slot" type="button" data-n="8" disabled><span class="th">08</span><span class="tx">Organización de motociclistas</span></button>
+<button class="slot" type="button" data-n="9" disabled><span class="th">09</span><span class="tx">Prevención del consumo de alcohol al volante</span></button>
+<button class="slot" type="button" data-n="10" disabled><span class="th">10</span><span class="tx">Campañas de educación vial en la vía</span></button>
+<button class="slot" type="button" data-n="11" disabled><span class="th">11</span><span class="tx">Patrullaje y presencia en el barrio</span></button>
+<button class="btn sm ghost" id="resumen" type="button">Ver presentación completa</button></aside></div>
 <footer><b>EL TRÁNSITO RD</b><br>Omar Amador García · Ingeniero de Sistemas<br>Salvar vidas, reducir accidentes y promover una cultura de responsabilidad ciudadana.</footer>
+<div id="player" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="pbox"><div class="screen"></div><div class="pbar"><div><small id="pnum"></small><h3 id="ptitle"></h3></div><div class="row"><button class="btn sm ghost" id="pclose" type="button">Cerrar</button><button class="btn sm" id="pnext" type="button">Siguiente &#9656;</button></div></div></div></div>
 <script src="videos.js"></script><script src="app.js"></script></body></html>

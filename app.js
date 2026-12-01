@@ -51,14 +51,19 @@
   /* ---------- 2. Aparición de cada escena con el mismo movimiento ---------- */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      if (!e.isIntersecting) return;
+      var w = $(".why", e.target);
+      if (!e.isIntersecting) { if (w && e.target.id !== "final") w.classList.remove("on"); return; }
+      if (w) w.classList.add("on");               // ANTES, DESPUÉS, POR QUÉ y VENTAJA aparecen despacio
       var c = $(".card", e.target);
       if (c) { c.classList.add("in"); setBg(info(c.dataset.n).img); current = +c.dataset.n; }
       if (e.target.id === "final") e.target.classList.add("in");
     });
-  }, { threshold: 0.45 });
+  }, { threshold: 0.3 });
   scenes.forEach(function (s) { io.observe(s); });
-  io.observe($("#final"));
+  var ioF = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); $(".vision .why").classList.add("on"); } });
+  }, { threshold: 0.05 });
+  ioF.observe($("#final"));
 
   /* ---------- 3. Tarjeta en 3D que sigue al ratón; si se queda quieto, se centra ---------- */
   cards.forEach(function (card) {
@@ -86,7 +91,7 @@
   });
 
   /* ---------- 4. Reproductor: la imagen crece hasta el centro y carga el video ---------- */
-  var player = $("#player"), box = $(".pbox", player), screen = $(".screen", player);
+  var player = $("#player"), box = $(".pmain", player), screen = $(".screen", player), pwhy = $(".pwhy", player);
   var openN = 0, failTimer = 0;
   function rectAnim(el, from, to, opts) {
     var dx = from.left - to.left, dy = from.top - to.top, sx = from.width / to.width, sy = from.height / to.height;
@@ -102,6 +107,10 @@
     $("#pnum").textContent = "Escena " + n + " de " + TOTAL + " · " + d.tag;
     $("#ptitle").textContent = d.title;
     screen.innerHTML = '<img src="' + d.img + '" alt="">';
+    var w = $(".why", sceneOf(n));
+    pwhy.innerHTML = w ? w.outerHTML : ""; pwhy.scrollTop = 0;
+    var pw = $(".why", pwhy); if (pw) pw.classList.remove("on");
+    setTimeout(function () { if (openN === n && pw) pw.classList.add("on"); }, T);
     $("#pnext").classList.remove("glow");
     player.classList.add("open");
     var from = $("img", cardOf(n)).getBoundingClientRect();
@@ -132,7 +141,7 @@
     if (!id) {                                     // escena sin video todavía
       localPicker(msg("<p>Esta escena todavía no tiene video enlazado.</p><div class='row'>" + LOCAL + "</div>"));
       $("#pnext").classList.add("glow");
-      if (auto) setTimeout(function () { if (openN === n && auto) finish(n); }, 4500);
+      if (auto) setTimeout(function () { if (openN === n && auto) finish(n); }, 9000);
       return;
     }
     /* Primero se intenta el video directo: así la página sabe cuándo termina. */
@@ -163,7 +172,7 @@
   function closePlayer() {
     clearTimeout(failTimer);
     player.classList.remove("vis");
-    return wait(400).then(function () { player.classList.remove("open"); screen.innerHTML = ""; openN = 0; });
+    return wait(400).then(function () { player.classList.remove("open"); screen.innerHTML = ""; pwhy.innerHTML = ""; openN = 0; });
   }
 
   /* ---------- 5. Al terminar: la imagen se distorsiona y vuela a su casilla ---------- */
@@ -180,7 +189,7 @@
     fly.style.left = from.left + "px"; fly.style.top = from.top + "px";
     fly.style.width = from.width + "px"; fly.style.height = from.height + "px";
     document.body.appendChild(fly);
-    screen.innerHTML = "";
+    screen.innerHTML = ""; pwhy.innerHTML = "";
     player.classList.remove("vis");
     return wait(REDUCE ? 0 : 250).then(function () {
       var to = th.getBoundingClientRect();
@@ -231,7 +240,8 @@
       s.classList.remove("wave"); void s.offsetWidth;
       s.style.animationDelay = (i * 0.12) + "s"; s.classList.add("wave");
     });
-    return wait(T).then(function () { f.classList.add("in"); });
+    var vw = $(".vision .why"); vw.classList.remove("on");
+    return wait(T).then(function () { f.classList.add("in"); vw.classList.add("on"); });
   }
 
   /* ---------- Botones ---------- */

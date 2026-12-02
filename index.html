@@ -111,9 +111,30 @@ footer{position:relative;z-index:1;padding:36px 24px;text-align:center;backgroun
 .pwhy:before{content:"";position:absolute;left:0;top:0;bottom:0;width:44px;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(6,20,42,0));z-index:1;pointer-events:none}
 #final .eyebrow{color:var(--amber);font-weight:600;letter-spacing:.04em}
 #final h2{margin:6px 0 18px}
-.vision .why{border-radius:14px;-webkit-mask-image:none;mask-image:none;padding:26px 28px;border:1px solid rgba(245,184,46,.3)}
+.vfig{position:relative;margin:0;border-radius:14px;overflow:hidden;border:1px solid rgba(245,184,46,.35);opacity:0;transform:translateY(60px) rotateX(16deg) scale(.94);transition:opacity var(--T) var(--E),transform var(--T) var(--E)}#final.in .vfig{opacity:1;transform:none}.vfig img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.08)}}#final{max-width:1180px}
 .ftitle{font-size:26px;margin:46px 0 4px}.fsub{color:var(--mute);margin:0}
 @media(max-width:1100px){.sin{grid-template-columns:1fr}.why{border-radius:0 0 14px 14px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30px);mask-image:linear-gradient(180deg,transparent 0,#000 30px);padding:34px 22px 22px}.pbox{grid-template-columns:1fr;max-height:94vh;overflow-y:auto}.pwhy{max-height:none}.pwhy:before{display:none}}
+
+.team{position:relative;padding:80px 32px 50px;max-width:1240px;margin:auto;text-align:center}
+.team .eyebrow{color:var(--amber);font-weight:600;letter-spacing:.04em}
+.team h2{font-size:clamp(28px,4.5vw,44px);margin:6px 0 10px}
+.tlead{color:var(--mute);max-width:760px;margin:0 auto 26px}.tlead strong{color:var(--ink)}
+.bots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;perspective:1200px}
+.bot{opacity:0;transform:translateY(70px) rotateX(14deg);transition:opacity 1.1s var(--E),transform 1.1s var(--E)}
+.team.in .bot{opacity:1;transform:none}
+.team.in .bot:nth-child(2){transition-delay:.15s}.team.in .bot:nth-child(3){transition-delay:.3s}.team.in .bot:nth-child(4){transition-delay:.45s}.team.in .bot:nth-child(5){transition-delay:.6s}
+.bfig{transition:transform .5s var(--E),filter .5s}
+.droid{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))}
+.team.in .bot:nth-child(odd) .droid{animation:bob 5s ease-in-out 1.4s infinite}.team.in .bot:nth-child(even) .droid{animation:bob 5s ease-in-out 2.4s infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.droid .eyes{animation:blink 4s infinite}@keyframes blink{0%,92%,100%{opacity:1}95%{opacity:.2}}
+.droid .core{animation:core 2.6s ease-in-out infinite}@keyframes core{50%{opacity:.35}}
+.bot:hover .bfig{transform:translateY(-10px) scale(1.04);filter:drop-shadow(0 0 22px var(--acc))}
+.bot small{display:inline-block;margin-top:10px;color:var(--deep);background:var(--acc);font-weight:600;font-size:12px;letter-spacing:.06em;padding:3px 10px;border-radius:20px;text-transform:uppercase}
+.bot p{margin:8px 4px 0;color:var(--mute);font-size:14.5px;line-height:1.45}
+.tnote{margin:30px auto 0;max-width:760px;color:var(--mute);font-size:15px;border-top:1px solid rgba(245,184,46,.25);padding-top:16px}.tnote b{color:var(--amber)}.tnote code{color:var(--ink)}
+footer .credits{margin-top:12px;font-size:14px}footer .credits span{color:var(--amber);font-weight:600}
+@media(max-width:1100px){.bots{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.bots{grid-template-columns:repeat(2,minmax(0,1fr))}.team{padding:56px 14px 20px}}
 @media(max-width:900px){
  .layout{grid-template-columns:1fr}
  #rail{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;display:flex;gap:6px;overflow-x:auto;padding:8px;border-left:0;border-top:2px solid var(--amber);z-index:20}
@@ -133,6 +154,245 @@ footer{position:relative;z-index:1;padding:36px 24px;text-align:center;backgroun
 <p>La comparación se hace con países de desarrollo y recursos similares a los de República Dominicana: El Salvador, Panamá, Costa Rica, Colombia, Perú, Guatemala, Honduras, Nicaragua, Jamaica, Paraguay y Uruguay.</p>
 <div class="cta"><button class="btn" id="startAuto" type="button">&#9654; Iniciar presentación</button><button class="btn ghost" id="startManual" type="button">Recorrer a mi ritmo</button></div>
 <div class="chips"><span>Bajo costo, alto impacto</span><span>Evidencia sobre propaganda</span><span>Soluciones progresivas</span><span>Ley 63-17</span></div></div></div></section>
+<section class="team" id="equipo"><small class="eyebrow">Equipo de trabajo</small><h2>Las herramientas detrás de EL TRÁNSITO RD</h2>
+<p class="tlead">Dirección y concepto: <strong>Omar Amador García</strong>, Ingeniero de Sistemas. Cinco herramientas trabajaron como un solo equipo, cada una con su función.</p>
+<div class="bots"><div class="bot" style="--acc:#3DDC97"><div class="bfig"><svg class="droid" viewBox="0 0 240 390" role="img" aria-label="Androide de ChatGPT">
+<defs>
+<linearGradient id="r0m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f6"/><stop offset=".55" stop-color="#a9b7c3"/><stop offset="1" stop-color="#58687a"/></linearGradient>
+<linearGradient id="r0d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3442"/><stop offset="1" stop-color="#0d131c"/></linearGradient>
+<radialGradient id="r0g"><stop offset="0" stop-color="#3DDC97" stop-opacity=".95"/><stop offset="1" stop-color="#3DDC97" stop-opacity="0"/></radialGradient>
+<linearGradient id="r0p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2b42"/><stop offset="1" stop-color="#07111f"/></linearGradient>
+<linearGradient id="r0s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="120" cy="205" rx="105" ry="70" fill="url(#r0g)" opacity=".25"/>
+<!-- brazos -->
+<g class="arm">
+<path d="M38 150q-14 6-16 30l-6 80q0 12 12 13h14q10-1 11-12l6-82q2-20-21-29z" fill="url(#r0m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M202 150q14 6 16 30l6 80q0 12-12 13h-14q-10-1-11-12l-6-82q-2-20 21-29z" fill="url(#r0m)" stroke="#0b1320" stroke-width="2"/>
+<rect x="20" y="205" width="34" height="9" rx="3" fill="url(#r0d)"/><rect x="186" y="205" width="34" height="9" rx="3" fill="url(#r0d)"/>
+<rect x="21" y="207" width="32" height="2" fill="#3DDC97" opacity=".7"/><rect x="187" y="207" width="32" height="2" fill="#3DDC97" opacity=".7"/>
+</g>
+<!-- torso -->
+<path d="M62 132q58-22 116 0l14 26-10 108H58L48 158z" fill="url(#r0m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M78 212h84l-8 54H86z" fill="url(#r0d)"/>
+<path d="M86 222h68M90 236h60M94 250h52" stroke="#3a4a5e" stroke-width="3"/>
+<path d="M62 132q58-22 116 0" fill="none" stroke="url(#r0s)" stroke-width="3"/>
+<!-- hombros -->
+<ellipse cx="50" cy="150" rx="28" ry="22" fill="url(#r0m)" stroke="#0b1320" stroke-width="2"/>
+<ellipse cx="190" cy="150" rx="28" ry="22" fill="url(#r0m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M30 146q20-14 40 0M170 146q20-14 40 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+<!-- emblema en el pecho -->
+<circle class="core" cx="120" cy="178" r="34" fill="url(#r0g)" opacity=".75"/>
+<circle cx="120" cy="178" r="27" fill="#10a37f" stroke="#0b1320" stroke-width="3"/>
+<circle cx="120" cy="178" r="22" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+<g transform="translate(120 178)"><path d="M-16-12h32a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H-4l-10 9v-9h-2a6 6 0 0 1-6-6V-6a6 6 0 0 1 6-6z" fill="none" stroke="#fff" stroke-width="3"/><path d="M-11-2h22M-11 5h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<!-- cuello -->
+<rect x="104" y="98" width="32" height="30" rx="6" fill="url(#r0d)"/>
+<path d="M106 106h28M106 114h28M106 122h28" stroke="#4a5a70" stroke-width="2"/>
+<!-- cabeza -->
+<path d="M120 18c30 0 44 20 44 46 0 20-6 34-16 42-8 6-18 8-28 8s-20-2-28-8c-10-8-16-22-16-42 0-26 14-46 44-46z" fill="url(#r0m)" stroke="#0b1320" stroke-width="2"/>
+<rect x="68" y="56" width="10" height="26" rx="4" fill="url(#r0d)"/><rect x="162" y="56" width="10" height="26" rx="4" fill="url(#r0d)"/>
+<path d="M88 58q32-10 64 0v12q-32 8-64 0z" fill="#081018"/>
+<path class="eyes" d="M92 62q28-7 56 0v4q-28 6-56 0z" fill="#3DDC97"/>
+<ellipse cx="120" cy="64" rx="34" ry="9" fill="url(#r0g)" opacity=".6"/>
+<path d="M104 92q16 6 32 0" fill="none" stroke="#0b1320" stroke-opacity=".5" stroke-width="2"/>
+<path d="M96 30q24-10 48 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<!-- podio -->
+<path d="M14 262h212l-8 16H22z" fill="#22364f" stroke="#0b1320" stroke-width="2"/>
+<rect x="24" y="278" width="192" height="108" fill="url(#r0p)" stroke="#0b1320" stroke-width="2"/>
+<rect x="24" y="278" width="192" height="3" fill="#3DDC97" opacity=".85"/>
+<rect x="24" y="382" width="192" height="4" fill="#3DDC97" opacity=".6"/>
+<text x="120" y="340" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="30" fill="#EEF2F8">ChatGPT</text>
+</svg></div><small>Guiones</small><p>Diseño y estructura de la transcripción de los guiones.</p></div><div class="bot" style="--acc:#7AB8FF"><div class="bfig"><svg class="droid" viewBox="0 0 240 390" role="img" aria-label="Androide de Gemini">
+<defs>
+<linearGradient id="r1m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4fb"/><stop offset=".55" stop-color="#b2bfdc"/><stop offset="1" stop-color="#5a6890"/></linearGradient>
+<linearGradient id="r1d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3442"/><stop offset="1" stop-color="#0d131c"/></linearGradient>
+<radialGradient id="r1g"><stop offset="0" stop-color="#7AB8FF" stop-opacity=".95"/><stop offset="1" stop-color="#7AB8FF" stop-opacity="0"/></radialGradient>
+<linearGradient id="r1p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2b42"/><stop offset="1" stop-color="#07111f"/></linearGradient>
+<linearGradient id="r1s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="120" cy="205" rx="105" ry="70" fill="url(#r1g)" opacity=".25"/>
+<!-- brazos -->
+<g class="arm">
+<path d="M38 150q-14 6-16 30l-6 80q0 12 12 13h14q10-1 11-12l6-82q2-20-21-29z" fill="url(#r1m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M202 150q14 6 16 30l6 80q0 12-12 13h-14q-10-1-11-12l-6-82q-2-20 21-29z" fill="url(#r1m)" stroke="#0b1320" stroke-width="2"/>
+<rect x="20" y="205" width="34" height="9" rx="3" fill="url(#r1d)"/><rect x="186" y="205" width="34" height="9" rx="3" fill="url(#r1d)"/>
+<rect x="21" y="207" width="32" height="2" fill="#7AB8FF" opacity=".7"/><rect x="187" y="207" width="32" height="2" fill="#7AB8FF" opacity=".7"/>
+</g>
+<!-- torso -->
+<path d="M62 132q58-22 116 0l14 26-10 108H58L48 158z" fill="url(#r1m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M78 212h84l-8 54H86z" fill="url(#r1d)"/>
+<path d="M86 222h68M90 236h60M94 250h52" stroke="#3a4a5e" stroke-width="3"/>
+<path d="M62 132q58-22 116 0" fill="none" stroke="url(#r1s)" stroke-width="3"/>
+<!-- hombros -->
+<ellipse cx="50" cy="150" rx="28" ry="22" fill="url(#r1m)" stroke="#0b1320" stroke-width="2"/>
+<ellipse cx="190" cy="150" rx="28" ry="22" fill="url(#r1m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M30 146q20-14 40 0M170 146q20-14 40 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+<!-- emblema en el pecho -->
+<circle class="core" cx="120" cy="178" r="34" fill="url(#r1g)" opacity=".75"/>
+<circle cx="120" cy="178" r="27" fill="#4C6FE0" stroke="#0b1320" stroke-width="3"/>
+<circle cx="120" cy="178" r="22" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+<g transform="translate(120 178)"><path d="M0-20C2 -6 6-2 20 0 6 2 2 6 0 20-2 6-6 2-20 0-6-2-2-6 0-20z" fill="#fff"/></g>
+<!-- cuello -->
+<rect x="104" y="98" width="32" height="30" rx="6" fill="url(#r1d)"/>
+<path d="M106 106h28M106 114h28M106 122h28" stroke="#4a5a70" stroke-width="2"/>
+<!-- cabeza -->
+<path d="M120 18c30 0 44 20 44 46 0 20-6 34-16 42-8 6-18 8-28 8s-20-2-28-8c-10-8-16-22-16-42 0-26 14-46 44-46z" fill="url(#r1m)" stroke="#0b1320" stroke-width="2"/>
+<rect x="68" y="56" width="10" height="26" rx="4" fill="url(#r1d)"/><rect x="162" y="56" width="10" height="26" rx="4" fill="url(#r1d)"/>
+<path d="M88 58q32-10 64 0v12q-32 8-64 0z" fill="#081018"/>
+<path class="eyes" d="M92 62q28-7 56 0v4q-28 6-56 0z" fill="#7AB8FF"/>
+<ellipse cx="120" cy="64" rx="34" ry="9" fill="url(#r1g)" opacity=".6"/>
+<path d="M104 92q16 6 32 0" fill="none" stroke="#0b1320" stroke-opacity=".5" stroke-width="2"/>
+<path d="M96 30q24-10 48 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<!-- podio -->
+<path d="M14 262h212l-8 16H22z" fill="#22364f" stroke="#0b1320" stroke-width="2"/>
+<rect x="24" y="278" width="192" height="108" fill="url(#r1p)" stroke="#0b1320" stroke-width="2"/>
+<rect x="24" y="278" width="192" height="3" fill="#7AB8FF" opacity=".85"/>
+<rect x="24" y="382" width="192" height="4" fill="#7AB8FF" opacity=".6"/>
+<text x="120" y="340" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="30" fill="#EEF2F8">Gemini</text>
+</svg></div><small>Imágenes</small><p>Creación de las imágenes de la presentación.</p></div><div class="bot" style="--acc:#FFB37A"><div class="bfig"><svg class="droid" viewBox="0 0 240 390" role="img" aria-label="Androide de Claude">
+<defs>
+<linearGradient id="r2m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4ede4"/><stop offset=".55" stop-color="#c9b8a3"/><stop offset="1" stop-color="#6f604f"/></linearGradient>
+<linearGradient id="r2d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3442"/><stop offset="1" stop-color="#0d131c"/></linearGradient>
+<radialGradient id="r2g"><stop offset="0" stop-color="#FFB37A" stop-opacity=".95"/><stop offset="1" stop-color="#FFB37A" stop-opacity="0"/></radialGradient>
+<linearGradient id="r2p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2b42"/><stop offset="1" stop-color="#07111f"/></linearGradient>
+<linearGradient id="r2s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="120" cy="205" rx="105" ry="70" fill="url(#r2g)" opacity=".25"/>
+<!-- brazos -->
+<g class="arm">
+<path d="M38 150q-14 6-16 30l-6 80q0 12 12 13h14q10-1 11-12l6-82q2-20-21-29z" fill="url(#r2m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M202 150q14 6 16 30l6 80q0 12-12 13h-14q-10-1-11-12l-6-82q-2-20 21-29z" fill="url(#r2m)" stroke="#0b1320" stroke-width="2"/>
+<rect x="20" y="205" width="34" height="9" rx="3" fill="url(#r2d)"/><rect x="186" y="205" width="34" height="9" rx="3" fill="url(#r2d)"/>
+<rect x="21" y="207" width="32" height="2" fill="#FFB37A" opacity=".7"/><rect x="187" y="207" width="32" height="2" fill="#FFB37A" opacity=".7"/>
+</g>
+<!-- torso -->
+<path d="M62 132q58-22 116 0l14 26-10 108H58L48 158z" fill="url(#r2m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M78 212h84l-8 54H86z" fill="url(#r2d)"/>
+<path d="M86 222h68M90 236h60M94 250h52" stroke="#3a4a5e" stroke-width="3"/>
+<path d="M62 132q58-22 116 0" fill="none" stroke="url(#r2s)" stroke-width="3"/>
+<!-- hombros -->
+<ellipse cx="50" cy="150" rx="28" ry="22" fill="url(#r2m)" stroke="#0b1320" stroke-width="2"/>
+<ellipse cx="190" cy="150" rx="28" ry="22" fill="url(#r2m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M30 146q20-14 40 0M170 146q20-14 40 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+<!-- emblema en el pecho -->
+<circle class="core" cx="120" cy="178" r="34" fill="url(#r2g)" opacity=".75"/>
+<circle cx="120" cy="178" r="27" fill="#C96442" stroke="#0b1320" stroke-width="3"/>
+<circle cx="120" cy="178" r="22" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+<g transform="translate(120 178)"><path d="M-8-13l-12 13 12 13M8-13l12 13-12 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<!-- cuello -->
+<rect x="104" y="98" width="32" height="30" rx="6" fill="url(#r2d)"/>
+<path d="M106 106h28M106 114h28M106 122h28" stroke="#4a5a70" stroke-width="2"/>
+<!-- cabeza -->
+<path d="M120 18c30 0 44 20 44 46 0 20-6 34-16 42-8 6-18 8-28 8s-20-2-28-8c-10-8-16-22-16-42 0-26 14-46 44-46z" fill="url(#r2m)" stroke="#0b1320" stroke-width="2"/>
+<rect x="68" y="56" width="10" height="26" rx="4" fill="url(#r2d)"/><rect x="162" y="56" width="10" height="26" rx="4" fill="url(#r2d)"/>
+<path d="M88 58q32-10 64 0v12q-32 8-64 0z" fill="#081018"/>
+<path class="eyes" d="M92 62q28-7 56 0v4q-28 6-56 0z" fill="#FFB37A"/>
+<ellipse cx="120" cy="64" rx="34" ry="9" fill="url(#r2g)" opacity=".6"/>
+<path d="M104 92q16 6 32 0" fill="none" stroke="#0b1320" stroke-opacity=".5" stroke-width="2"/>
+<path d="M96 30q24-10 48 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<!-- podio -->
+<path d="M14 262h212l-8 16H22z" fill="#22364f" stroke="#0b1320" stroke-width="2"/>
+<rect x="24" y="278" width="192" height="108" fill="url(#r2p)" stroke="#0b1320" stroke-width="2"/>
+<rect x="24" y="278" width="192" height="3" fill="#FFB37A" opacity=".85"/>
+<rect x="24" y="382" width="192" height="4" fill="#FFB37A" opacity=".6"/>
+<text x="120" y="340" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="30" fill="#EEF2F8">Claude</text>
+</svg></div><small>Código</small><p>Organización y estructura del proyecto, análisis del código, depuración y puesta en producción.</p></div><div class="bot" style="--acc:#C9A7FF"><div class="bfig"><svg class="droid" viewBox="0 0 240 390" role="img" aria-label="Androide de GitHub">
+<defs>
+<linearGradient id="r3m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e8ee"/><stop offset=".55" stop-color="#a6a3b5"/><stop offset="1" stop-color="#4e4b60"/></linearGradient>
+<linearGradient id="r3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3442"/><stop offset="1" stop-color="#0d131c"/></linearGradient>
+<radialGradient id="r3g"><stop offset="0" stop-color="#C9A7FF" stop-opacity=".95"/><stop offset="1" stop-color="#C9A7FF" stop-opacity="0"/></radialGradient>
+<linearGradient id="r3p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2b42"/><stop offset="1" stop-color="#07111f"/></linearGradient>
+<linearGradient id="r3s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="120" cy="205" rx="105" ry="70" fill="url(#r3g)" opacity=".25"/>
+<!-- brazos -->
+<g class="arm">
+<path d="M38 150q-14 6-16 30l-6 80q0 12 12 13h14q10-1 11-12l6-82q2-20-21-29z" fill="url(#r3m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M202 150q14 6 16 30l6 80q0 12-12 13h-14q-10-1-11-12l-6-82q-2-20 21-29z" fill="url(#r3m)" stroke="#0b1320" stroke-width="2"/>
+<rect x="20" y="205" width="34" height="9" rx="3" fill="url(#r3d)"/><rect x="186" y="205" width="34" height="9" rx="3" fill="url(#r3d)"/>
+<rect x="21" y="207" width="32" height="2" fill="#C9A7FF" opacity=".7"/><rect x="187" y="207" width="32" height="2" fill="#C9A7FF" opacity=".7"/>
+</g>
+<!-- torso -->
+<path d="M62 132q58-22 116 0l14 26-10 108H58L48 158z" fill="url(#r3m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M78 212h84l-8 54H86z" fill="url(#r3d)"/>
+<path d="M86 222h68M90 236h60M94 250h52" stroke="#3a4a5e" stroke-width="3"/>
+<path d="M62 132q58-22 116 0" fill="none" stroke="url(#r3s)" stroke-width="3"/>
+<!-- hombros -->
+<ellipse cx="50" cy="150" rx="28" ry="22" fill="url(#r3m)" stroke="#0b1320" stroke-width="2"/>
+<ellipse cx="190" cy="150" rx="28" ry="22" fill="url(#r3m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M30 146q20-14 40 0M170 146q20-14 40 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+<!-- emblema en el pecho -->
+<circle class="core" cx="120" cy="178" r="34" fill="url(#r3g)" opacity=".75"/>
+<circle cx="120" cy="178" r="27" fill="#4b3a75" stroke="#0b1320" stroke-width="3"/>
+<circle cx="120" cy="178" r="22" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+<g transform="translate(120 178)"><rect x="-18" y="-16" width="36" height="13" rx="3" fill="none" stroke="#fff" stroke-width="3"/><rect x="-18" y="3" width="36" height="13" rx="3" fill="none" stroke="#fff" stroke-width="3"/><circle cx="-10" cy="-9.5" r="2.5" fill="#fff"/><circle cx="-10" cy="9.5" r="2.5" fill="#fff"/></g>
+<!-- cuello -->
+<rect x="104" y="98" width="32" height="30" rx="6" fill="url(#r3d)"/>
+<path d="M106 106h28M106 114h28M106 122h28" stroke="#4a5a70" stroke-width="2"/>
+<!-- cabeza -->
+<path d="M120 18c30 0 44 20 44 46 0 20-6 34-16 42-8 6-18 8-28 8s-20-2-28-8c-10-8-16-22-16-42 0-26 14-46 44-46z" fill="url(#r3m)" stroke="#0b1320" stroke-width="2"/>
+<rect x="68" y="56" width="10" height="26" rx="4" fill="url(#r3d)"/><rect x="162" y="56" width="10" height="26" rx="4" fill="url(#r3d)"/>
+<path d="M88 58q32-10 64 0v12q-32 8-64 0z" fill="#081018"/>
+<path class="eyes" d="M92 62q28-7 56 0v4q-28 6-56 0z" fill="#C9A7FF"/>
+<ellipse cx="120" cy="64" rx="34" ry="9" fill="url(#r3g)" opacity=".6"/>
+<path d="M104 92q16 6 32 0" fill="none" stroke="#0b1320" stroke-opacity=".5" stroke-width="2"/>
+<path d="M96 30q24-10 48 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<!-- podio -->
+<path d="M14 262h212l-8 16H22z" fill="#22364f" stroke="#0b1320" stroke-width="2"/>
+<rect x="24" y="278" width="192" height="108" fill="url(#r3p)" stroke="#0b1320" stroke-width="2"/>
+<rect x="24" y="278" width="192" height="3" fill="#C9A7FF" opacity=".85"/>
+<rect x="24" y="382" width="192" height="4" fill="#C9A7FF" opacity=".6"/>
+<text x="120" y="340" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="30" fill="#EEF2F8">GitHub</text>
+</svg></div><small>Servidor</small><p>Aloja y publica la página en internet con GitHub Pages.</p></div><div class="bot" style="--acc:#FFD54F"><div class="bfig"><svg class="droid" viewBox="0 0 240 390" role="img" aria-label="Androide de Google Drive">
+<defs>
+<linearGradient id="r4m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f1ea"/><stop offset=".55" stop-color="#c6c0aa"/><stop offset="1" stop-color="#6a6450"/></linearGradient>
+<linearGradient id="r4d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3442"/><stop offset="1" stop-color="#0d131c"/></linearGradient>
+<radialGradient id="r4g"><stop offset="0" stop-color="#FFD54F" stop-opacity=".95"/><stop offset="1" stop-color="#FFD54F" stop-opacity="0"/></radialGradient>
+<linearGradient id="r4p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2b42"/><stop offset="1" stop-color="#07111f"/></linearGradient>
+<linearGradient id="r4s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="120" cy="205" rx="105" ry="70" fill="url(#r4g)" opacity=".25"/>
+<!-- brazos -->
+<g class="arm">
+<path d="M38 150q-14 6-16 30l-6 80q0 12 12 13h14q10-1 11-12l6-82q2-20-21-29z" fill="url(#r4m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M202 150q14 6 16 30l6 80q0 12-12 13h-14q-10-1-11-12l-6-82q-2-20 21-29z" fill="url(#r4m)" stroke="#0b1320" stroke-width="2"/>
+<rect x="20" y="205" width="34" height="9" rx="3" fill="url(#r4d)"/><rect x="186" y="205" width="34" height="9" rx="3" fill="url(#r4d)"/>
+<rect x="21" y="207" width="32" height="2" fill="#FFD54F" opacity=".7"/><rect x="187" y="207" width="32" height="2" fill="#FFD54F" opacity=".7"/>
+</g>
+<!-- torso -->
+<path d="M62 132q58-22 116 0l14 26-10 108H58L48 158z" fill="url(#r4m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M78 212h84l-8 54H86z" fill="url(#r4d)"/>
+<path d="M86 222h68M90 236h60M94 250h52" stroke="#3a4a5e" stroke-width="3"/>
+<path d="M62 132q58-22 116 0" fill="none" stroke="url(#r4s)" stroke-width="3"/>
+<!-- hombros -->
+<ellipse cx="50" cy="150" rx="28" ry="22" fill="url(#r4m)" stroke="#0b1320" stroke-width="2"/>
+<ellipse cx="190" cy="150" rx="28" ry="22" fill="url(#r4m)" stroke="#0b1320" stroke-width="2"/>
+<path d="M30 146q20-14 40 0M170 146q20-14 40 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+<!-- emblema en el pecho -->
+<circle class="core" cx="120" cy="178" r="34" fill="url(#r4g)" opacity=".75"/>
+<circle cx="120" cy="178" r="27" fill="#B8860B" stroke="#0b1320" stroke-width="3"/>
+<circle cx="120" cy="178" r="22" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+<g transform="translate(120 178)"><path d="M-12 14h26a10 10 0 0 0 1-20A14 14 0 0 0-11-9 10 10 0 0 0-12 14z" fill="none" stroke="#fff" stroke-width="3"/><path d="M-4 0v9l8-4.5z" fill="#fff"/></g>
+<!-- cuello -->
+<rect x="104" y="98" width="32" height="30" rx="6" fill="url(#r4d)"/>
+<path d="M106 106h28M106 114h28M106 122h28" stroke="#4a5a70" stroke-width="2"/>
+<!-- cabeza -->
+<path d="M120 18c30 0 44 20 44 46 0 20-6 34-16 42-8 6-18 8-28 8s-20-2-28-8c-10-8-16-22-16-42 0-26 14-46 44-46z" fill="url(#r4m)" stroke="#0b1320" stroke-width="2"/>
+<rect x="68" y="56" width="10" height="26" rx="4" fill="url(#r4d)"/><rect x="162" y="56" width="10" height="26" rx="4" fill="url(#r4d)"/>
+<path d="M88 58q32-10 64 0v12q-32 8-64 0z" fill="#081018"/>
+<path class="eyes" d="M92 62q28-7 56 0v4q-28 6-56 0z" fill="#FFD54F"/>
+<ellipse cx="120" cy="64" rx="34" ry="9" fill="url(#r4g)" opacity=".6"/>
+<path d="M104 92q16 6 32 0" fill="none" stroke="#0b1320" stroke-opacity=".5" stroke-width="2"/>
+<path d="M96 30q24-10 48 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<!-- podio -->
+<path d="M14 262h212l-8 16H22z" fill="#22364f" stroke="#0b1320" stroke-width="2"/>
+<rect x="24" y="278" width="192" height="108" fill="url(#r4p)" stroke="#0b1320" stroke-width="2"/>
+<rect x="24" y="278" width="192" height="3" fill="#FFD54F" opacity=".85"/>
+<rect x="24" y="382" width="192" height="4" fill="#FFD54F" opacity=".6"/>
+<text x="120" y="340" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="25" fill="#EEF2F8">Google Drive</text>
+</svg></div><small>Videos</small><p>Guarda los videos y recursos multimedia que se reproducen en cada escena.</p></div></div>
+<p class="tnote"><b>Conexión:</b> un pequeño programa en JavaScript (<code>app.js</code>) trae cada video desde Google Drive y lo reproduce en la página publicada en GitHub.</p></section>
 <section class="scene" id="v1" data-n="1"><div class="sin"><div class="card" tabindex="0" role="button" aria-label="Ver el video 1: Educación vial desde los barrios" data-n="1"><div class="tilt"><div class="media"><img src="assets/1.jpg" alt="Patrullaje y presencia en el barrio"><div class="glare"></div><span class="num">01</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 1</em></div></div><figcaption><span class="tag">Contexto dominicano</span><h2>Educación vial desde los barrios</h2><p>Patrullaje motorizado en una calle de alta densidad, con motocicletas de uso familiar y sin casco en circulación. Evidencia el desafío cultural.</p></figcaption></div></div><div class="why"><div class="blk b1"><span class="lab antes">ANTES</span><p>Falta de orientación sobre las normas de tránsito. Muchas conductas incorrectas se repiten porque se han convertido en hábitos cotidianos.</p></div><div class="blk b2"><span class="lab despues">DESPUÉS</span><p>Educación vial directamente en las comunidades, enseñando a motociclistas, conductores, peatones y familias.</p></div><div class="blk b3"><span class="lab por">¿POR QUÉ HACERLO?</span><p>Porque gran parte del comportamiento vial se aprende en el entorno social. Educar desde los barrios permite llegar directamente a quienes utilizan las calles y prevenir conductas incorrectas antes de que se conviertan en infracciones o accidentes.</p></div><div class="blk b4"><span class="lab ven">VENTAJA</span><p>Crear conciencia desde la comunidad y establecer una cultura de respeto.</p></div></div></div></section>
 <section class="scene" id="v2" data-n="2"><div class="sin"><div class="card" tabindex="0" role="button" aria-label="Ver el video 2: Comerciales y campañas educativas permanentes" data-n="2"><div class="tilt"><div class="media"><img src="assets/2.jpg" alt="Campañas de educación vial en la vía"><div class="glare"></div><span class="num">02</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 2</em></div></div><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Comerciales y campañas educativas permanentes</h2><p>Campaña ciudadana en Colombia sobre el uso del cinturón de seguridad, realizada directamente en la intersección.</p></figcaption></div></div><div class="why"><div class="blk b1"><span class="lab antes">ANTES</span><p>Las campañas de educación vial son insuficientes o no llegan continuamente a todos los sectores de la población.</p></div><div class="blk b2"><span class="lab despues">DESPUÉS</span><p>Comerciales breves, videos educativos y mensajes audiovisuales difundidos en televisión, redes sociales, escuelas y espacios comunitarios.</p></div><div class="blk b3"><span class="lab por">¿POR QUÉ HACERLO?</span><p>Porque no basta con explicar las normas una sola vez. La repetición de mensajes claros ayuda a recordar las reglas y reconocer los comportamientos peligrosos.</p></div><div class="blk b4"><span class="lab ven">VENTAJA</span><p>Llegar a miles de personas simultáneamente y mantener la educación vial presente en la vida cotidiana.</p></div></div></div></section>
 <section class="scene" id="v3" data-n="3"><div class="sin"><div class="card" tabindex="0" role="button" aria-label="Ver el video 3: Régimen de consecuencias" data-n="3"><div class="tilt"><div class="media"><img src="assets/3.jpg" alt="Prevención del consumo de alcohol al volante"><div class="glare"></div><span class="num">03</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 3</em></div></div><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Régimen de consecuencias</h2><p>Operativo nocturno de la DIGESETT con prueba de aliento. Fiscalización preventiva con equipos de bajo costo.</p></figcaption></div></div><div class="why"><div class="blk b1"><span class="lab antes">ANTES</span><p>Las infracciones pueden quedar sin consecuencias efectivas, debilitando el respeto a las normas.</p></div><div class="blk b2"><span class="lab despues">DESPUÉS</span><p>Fiscalización constante, sanciones legales efectivas y medidas educativas proporcionales para quienes incumplan las disposiciones.</p></div><div class="blk b3"><span class="lab por">¿POR QUÉ HACERLO?</span><p>Porque una norma pierde autoridad cuando no se aplica. La ciudadanía debe saber que las reglas son iguales para todos y que incumplirlas tiene consecuencias.</p><p class="nota">La aplicación debe respetar la Ley 63-17, la proporcionalidad y el debido proceso. No se trata de castigos arbitrarios.</p></div><div class="blk b4"><span class="lab ven">VENTAJA</span><p>Reducir la impunidad, promover la responsabilidad y prevenir la reincidencia.</p></div></div></div></section>
@@ -144,7 +404,7 @@ footer{position:relative;z-index:1;padding:36px 24px;text-align:center;backgroun
 <section class="scene" id="v9" data-n="9"><div class="sin"><div class="card" tabindex="0" role="button" aria-label="Ver el video 9: Fiscalización y cumplimiento de las normas" data-n="9"><div class="tilt"><div class="media"><img src="assets/9.jpg" alt="Fiscalización y orden en intersecciones"><div class="glare"></div><span class="num">09</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 9</em></div></div><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Fiscalización y cumplimiento de las normas</h2><p>Agente de la DIGESETT ordenando el paso de motocicletas y vehículos junto a un cruce peatonal en República Dominicana.</p></figcaption></div></div><div class="why"><div class="blk b1"><span class="lab antes">ANTES</span><p>Controles insuficientes, incumplimiento de las normas y aplicación irregular de las disposiciones.</p></div><div class="blk b2"><span class="lab despues">DESPUÉS</span><p>Presencia institucional organizada, controles focalizados y aplicación transparente de la legislación.</p></div><div class="blk b3"><span class="lab por">¿POR QUÉ HACERLO?</span><p>Porque la educación necesita estar respaldada por instituciones que garanticen el cumplimiento de las reglas. La fiscalización debe ser constante, no solamente ocasional.</p></div><div class="blk b4"><span class="lab ven">VENTAJA</span><p>Fortalecer la autoridad, reducir las infracciones y generar confianza en las instituciones.</p></div></div></div></section>
 <section class="scene" id="v10" data-n="10"><div class="sin"><div class="card" tabindex="0" role="button" aria-label="Ver el video 10: Mantenimiento de las vías" data-n="10"><div class="tilt"><div class="media"><img src="assets/10.jpg" alt="Señalización y demarcación vial"><div class="glare"></div><span class="num">10</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 10</em></div></div><figcaption><span class="tag">Nivel 1 · Baja inversión</span><h2>Mantenimiento de las vías</h2><p>Pintado de cruces peatonales y zonas de seguridad en Lima, Perú. Es una medida de bajo costo, ejecutable con personal municipal.</p></figcaption></div></div><div class="why"><div class="blk b1"><span class="lab antes">ANTES</span><p>Calles deterioradas, señales desgastadas, marcas viales poco visibles y espacios públicos descuidados.</p></div><div class="blk b2"><span class="lab despues">DESPUÉS</span><p>Reparación de puntos críticos, mantenimiento preventivo, señalización renovada y vías mejor conservadas.</p></div><div class="blk b3"><span class="lab por">¿POR QUÉ HACERLO?</span><p>Porque una vía deteriorada afecta la circulación y puede incrementar los riesgos. El mantenimiento oportuno también evita que pequeños problemas se conviertan en reparaciones mucho más costosas.</p></div><div class="blk b4"><span class="lab ven">VENTAJA</span><p>Mejorar la seguridad y prolongar la vida útil de la infraestructura existente.</p></div></div></div></section>
 <section class="scene" id="v11" data-n="11"><div class="sin"><div class="card" tabindex="0" role="button" aria-label="Ver el video 11: Tecnología e inteligencia vial" data-n="11"><div class="tilt"><div class="media"><img src="assets/11.jpg" alt="Centro de monitoreo y análisis de tránsito"><div class="glare"></div><span class="num">11</span><span class="seen">&#10003; Visto</span><div class="play"><i></i><em>Clic para ver el video 11</em></div></div><figcaption><span class="tag">Nivel 3 · Estructural</span><h2>Tecnología e inteligencia vial</h2><p>Referencia conceptual de un centro de control con cámaras, mapas y tableros de datos. Corresponde al Nivel 3: se adopta de forma progresiva, empezando por mapas de puntos críticos.</p></figcaption></div></div><div class="why"><div class="blk b1"><span class="lab antes">ANTES</span><p>Decisiones tomadas sin suficiente información sobre congestiones, puntos críticos y comportamiento del tránsito.</p></div><div class="blk b2"><span class="lab despues">DESPUÉS</span><p>Sistemas de monitoreo, análisis estadístico, mapas de riesgo y herramientas de inteligencia artificial para apoyar la gestión vial.</p></div><div class="blk b3"><span class="lab por">¿POR QUÉ HACERLO?</span><p>Porque no podemos solucionar correctamente aquello que no medimos. La información permite identificar dónde intervenir, evaluar las medidas y corregir lo que no funciona.</p></div><div class="blk b4"><span class="lab ven">VENTAJA</span><p>Decisiones más precisas, mejor utilización de los recursos y seguimiento de los resultados.</p></div></div></div></section>
-<section id="final"><small class="eyebrow">12 · Cierre de la presentación</small><h2>Una nueva visión para República Dominicana</h2><div class="vision"><div class="why"><div class="blk b1"><span class="lab antes">ANTES</span><p>Problemas de circulación, desorganización, falta de educación vial y medidas aisladas que no resuelven las causas del problema.</p></div><div class="blk b2"><span class="lab despues">DESPUÉS</span><p>Un sistema de movilidad que integre educación, infraestructura, fiscalización, transporte organizado, tecnología y participación ciudadana.</p></div><div class="blk b3"><span class="lab por">¿POR QUÉ HACERLO?</span><p>Porque el tránsito no se transforma con una medida aislada. Necesitamos una estrategia nacional, coordinada, progresiva y evaluada constantemente.</p></div><div class="blk b4"><span class="lab ven">VENTAJA</span><p>Construir ciudades más organizadas, proteger vidas, mejorar la movilidad y aprovechar mejor los recursos públicos.</p></div></div></div><h3 class="ftitle">Presentación completa</h3><p class="fsub">El recorrido de EL TRÁNSITO RD, en orden, de la escena 1 a la 11.</p>
+<section id="final"><small class="eyebrow">12 · Cierre de la presentación</small><h2>Una nueva visión para República Dominicana</h2><div class="vision sin"><figure class="vfig"><img src="assets/12.jpg" alt="Mosaico de las 11 escenas de EL TRÁNSITO RD"><span class="num">12</span></figure><div class="why"><div class="blk b1"><span class="lab antes">ANTES</span><p>Problemas de circulación, desorganización, falta de educación vial y medidas aisladas que no resuelven las causas del problema.</p></div><div class="blk b2"><span class="lab despues">DESPUÉS</span><p>Un sistema de movilidad que integre educación, infraestructura, fiscalización, transporte organizado, tecnología y participación ciudadana.</p></div><div class="blk b3"><span class="lab por">¿POR QUÉ HACERLO?</span><p>Porque el tránsito no se transforma con una medida aislada. Necesitamos una estrategia nacional, coordinada, progresiva y evaluada constantemente.</p></div><div class="blk b4"><span class="lab ven">VENTAJA</span><p>Construir ciudades más organizadas, proteger vidas, mejorar la movilidad y aprovechar mejor los recursos públicos.</p></div></div></div><h3 class="ftitle">Presentación completa</h3><p class="fsub">El recorrido de EL TRÁNSITO RD, en orden, de la escena 1 a la 11.</p>
 <div class="frow pending" data-n="1" style="transition-delay:0.00s"><img src="assets/1.jpg" alt="" loading="lazy"><div><span class="tag">Contexto dominicano</span><h3><b>01</b>Educación vial desde los barrios</h3><p><strong>Ventaja:</strong> crear conciencia desde la comunidad y establecer una cultura de respeto.</p></div></div>
 <div class="frow pending" data-n="2" style="transition-delay:0.12s"><img src="assets/2.jpg" alt="" loading="lazy"><div><span class="tag">Nivel 1 · Baja inversión</span><h3><b>02</b>Comerciales y campañas educativas permanentes</h3><p><strong>Ventaja:</strong> llegar a miles de personas simultáneamente y mantener la educación vial presente en la vida cotidiana.</p></div></div>
 <div class="frow pending" data-n="3" style="transition-delay:0.24s"><img src="assets/3.jpg" alt="" loading="lazy"><div><span class="tag">Nivel 1 · Baja inversión</span><h3><b>03</b>Régimen de consecuencias</h3><p><strong>Ventaja:</strong> reducir la impunidad, promover la responsabilidad y prevenir la reincidencia.</p></div></div>
@@ -171,6 +431,6 @@ footer{position:relative;z-index:1;padding:36px 24px;text-align:center;backgroun
 <button class="slot" type="button" data-n="10" disabled><span class="th">10</span><span class="tx">Mantenimiento de las vías</span></button>
 <button class="slot" type="button" data-n="11" disabled><span class="th">11</span><span class="tx">Tecnología e inteligencia vial</span></button>
 <button class="btn sm ghost" id="resumen" type="button">Ver presentación completa</button></aside></div>
-<footer><b>EL TRÁNSITO RD</b><br>Omar Amador García · Ingeniero de Sistemas<br>Salvar vidas, reducir accidentes y promover una cultura de responsabilidad ciudadana.</footer>
+<footer><b>EL TRÁNSITO RD</b><br>Director: Omar Amador García · Ingeniero de Sistemas<br>Salvar vidas, reducir accidentes y promover una cultura de responsabilidad ciudadana.<div class="credits"><span>Equipo:</span> ChatGPT · Gemini · Claude · GitHub · Google Drive</div></footer>
 <div id="player" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="pbox"><div class="pmain"><div class="screen"></div><div class="pbar"><div><small id="pnum"></small><h3 id="ptitle"></h3></div><div class="row"><button class="btn sm ghost" id="pclose" type="button">Cerrar</button><button class="btn sm" id="pnext" type="button">Siguiente &#9656;</button></div></div></div><div class="pwhy" aria-live="polite"></div></div></div>
 <script src="videos.js"></script><script src="app.js"></script></body></html>

@@ -64,6 +64,8 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); $(".vision .why").classList.add("on"); } });
   }, { threshold: 0.05 });
   ioF.observe($("#final"));
+  var team = $("#equipo");
+  if (team) { var ioT = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("in"); }); }, { threshold: 0.15 }); ioT.observe(team); }
 
   /* ---------- 3. Tarjeta en 3D que sigue al ratón; si se queda quieto, se centra ---------- */
   cards.forEach(function (card) {
